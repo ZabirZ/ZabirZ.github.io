@@ -39,10 +39,19 @@
   .logo{ font-family:'Sora',sans-serif; font-weight:700; font-size:17px; letter-spacing:-0.01em; }
   .logo span{ color:var(--blue); }
   nav ul{ display:flex; gap:4px; list-style:none; }
-  nav a{ position:relative; font-size:13.5px; font-weight:500; padding:10px 16px; color:var(--text-dim); transition:color .25s ease; }
-  nav a::after{ content:""; position:absolute; left:16px; right:16px; bottom:6px; height:2px; background:var(--blue); transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
-  nav a:hover, nav a:focus-visible{ color:var(--text); }
-  nav a:hover::after, nav a:focus-visible::after{ transform:scaleX(1); }
+  nav ul{ position:relative; padding:5px; border-radius:999px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); }
+  nav a{
+    position:relative; font-size:13.5px; font-weight:500; padding:9px 16px; border-radius:999px;
+    color:var(--text-dim); transition:color .3s ease, background .3s ease, box-shadow .3s ease, transform .15s ease;
+    z-index:1;
+  }
+  nav a:hover, nav a:focus-visible{
+    color:var(--text);
+    background:linear-gradient(160deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03));
+    backdrop-filter:blur(14px) saturate(180%); -webkit-backdrop-filter:blur(14px) saturate(180%);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 -6px 10px rgba(0,0,0,0.25), 0 6px 16px rgba(79,140,255,0.18);
+    transform:translateY(-1px);
+  }
   .nav-toggle{ display:none; }
   @media (max-width:780px){
     nav ul{ display:none; }
@@ -77,12 +86,21 @@
   .btn-ghost{ border:1px solid var(--line-strong); color:var(--text); }
   .btn-ghost:hover{ transform:translateY(-2px); border-color:var(--blue); color:var(--blue); }
   .btn-gradient{
-    border-radius:999px; background:linear-gradient(100deg,#2FD6C0 0%, #4F8CFF 55%, #8B5CF6 100%);
-    background-size:180% 180%; color:#0A0D12; font-weight:700;
-    box-shadow:0 8px 24px -10px rgba(79,140,255,0.55);
+    position:relative; border-radius:999px; overflow:hidden; isolation:isolate;
+    background:linear-gradient(135deg, rgba(47,214,192,0.38), rgba(79,140,255,0.30) 55%, rgba(139,92,246,0.30));
+    background-size:180% 180%;
+    backdrop-filter:blur(18px) saturate(190%); -webkit-backdrop-filter:blur(18px) saturate(190%);
+    border:1px solid rgba(255,255,255,0.35);
+    color:#F2FBFA; font-weight:700; text-shadow:0 1px 2px rgba(0,0,0,0.25);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.45), inset 0 -10px 18px rgba(0,0,0,0.22), 0 10px 26px -10px rgba(47,180,214,0.5);
     animation:gradientShift 6s ease infinite;
   }
-  .btn-gradient:hover{ transform:translateY(-3px) scale(1.02); box-shadow:0 16px 34px -12px rgba(139,92,246,0.6); }
+  .btn-gradient::before{
+    content:""; position:absolute; top:-60%; left:-20%; width:70%; height:140%;
+    background:linear-gradient(120deg, rgba(255,255,255,0.45), rgba(255,255,255,0) 60%);
+    filter:blur(6px); transform:rotate(8deg); pointer-events:none; z-index:-1;
+  }
+  .btn-gradient:hover{ transform:translateY(-3px) scale(1.02); box-shadow:inset 0 1px 1px rgba(255,255,255,0.5), inset 0 -10px 18px rgba(0,0,0,0.22), 0 16px 34px -12px rgba(139,92,246,0.55); }
   .btn-gradient .arrow-ic{ font-size:12px; transition:transform .25s ease; }
   .btn-gradient:hover .arrow-ic{ transform:translate(3px,-3px); }
   @keyframes gradientShift{ 0%,100%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } }
@@ -97,13 +115,34 @@
   .photo-badge{ position:absolute; bottom:6px; right:2px; background:var(--bg-alt); border:1px solid var(--line-strong); border-radius:20px; padding:6px 12px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--amber); }
 
   /* ABOUT */
-  .about-text p{ color:var(--text-dim); font-size:15.5px; margin-bottom:16px; max-width:720px; }
+  .about-text{ position:relative; }
+  .about-text p{ color:var(--text-dim); font-size:15.5px; margin-bottom:16px; max-width:720px; position:relative; z-index:1; }
+
+  /* ===== Shared liquid-glass panel look, used across About / Qualification / Skills / Projects / Certs / Contact ===== */
+  .glass-panel{
+    position:relative; overflow:hidden; isolation:isolate;
+    background:linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.015) 55%, rgba(255,255,255,0.03));
+    backdrop-filter:blur(18px) saturate(180%); -webkit-backdrop-filter:blur(18px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.14);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.22), inset 0 -14px 26px rgba(0,0,0,0.28), 0 14px 30px -16px rgba(0,0,0,0.45);
+    transform:translateZ(0);
+  }
+  .glass-panel::before{
+    content:""; position:absolute; top:-55%; left:-25%; width:75%; height:75%; z-index:-1;
+    background:radial-gradient(circle, rgba(255,255,255,0.20), transparent 70%);
+    filter:blur(22px); opacity:0.6; pointer-events:none;
+  }
+  .glass-panel::after{
+    content:""; position:absolute; bottom:-40%; right:-20%; width:55%; height:55%; z-index:-1;
+    background:radial-gradient(circle, rgba(79,140,255,0.16), transparent 70%);
+    filter:blur(24px); opacity:0.55; pointer-events:none;
+  }
 
   /* QUALIFICATION */
   .qual-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
   @media (max-width:700px){ .qual-grid{ grid-template-columns:1fr; } }
-  .qual-card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px; transition:border-color .25s ease, transform .25s ease; }
-  .qual-card:hover{ border-color:var(--blue); transform:translateY(-3px); }
+  .qual-card{ border-radius:var(--radius); padding:26px 28px; transition:border-color .25s ease, transform .15s ease-out; transform-style:preserve-3d; will-change:transform; }
+  .qual-card:hover{ border-color:rgba(79,140,255,0.5); }
   .qual-top{ display:flex; justify-content:space-between; gap:10px; margin-bottom:6px; align-items:baseline; }
   .qual-degree{ font-size:16.5px; font-weight:700; }
   .qual-year{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--amber); white-space:nowrap; }
@@ -113,7 +152,7 @@
   /* SKILLS */
   #skills{ position:relative; overflow:hidden; }
   .skills-bg{
-    position:absolute; inset:-20px 0; z-index:0; opacity:0.55;
+    position:absolute; top:-20px; bottom:-20px; left:50%; width:100vw; margin-left:-50vw; z-index:0; opacity:0.55;
     -webkit-mask-image:linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
     mask-image:linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
     pointer-events:none; display:flex; flex-direction:column; justify-content:space-evenly; gap:18px;
@@ -139,18 +178,24 @@
   .skills-inner{ position:relative; z-index:1; }
   .skill-groups{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
   @media (max-width:700px){ .skill-groups{ grid-template-columns:1fr; } }
-  .skill-group{ background:rgba(20,25,34,0.86); backdrop-filter:blur(6px); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px; transition:border-color .25s ease, transform .25s ease; }
-  .skill-group:hover{ border-color:var(--blue); transform:translateY(-3px); }
+  .skill-group{ border-radius:var(--radius); padding:26px 28px; transition:border-color .25s ease, transform .15s ease-out; transform-style:preserve-3d; will-change:transform; }
+  .skill-group:hover{ border-color:rgba(79,140,255,0.5); }
   .skill-group h3{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); margin-bottom:18px; }
   .pin-list{ display:flex; flex-wrap:wrap; gap:8px; }
-  .pin{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; border:1px solid var(--line-strong); border-radius:20px; padding:6px 13px; color:var(--text-dim); transition:all .2s ease; }
+  .pin{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; border-radius:20px; padding:6px 13px; color:#D7DCE6; transition:all .2s ease; position:relative;
+    background:linear-gradient(160deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03) 60%);
+    backdrop-filter:blur(10px) saturate(170%); -webkit-backdrop-filter:blur(10px) saturate(170%);
+    border:1px solid rgba(255,255,255,0.16);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.22), inset 0 -6px 10px rgba(0,0,0,0.22);
+  }
+  .pin:hover{ border-color:rgba(79,140,255,0.5); color:var(--text); transform:translateY(-1px); }
   .pin:hover{ border-color:var(--blue); color:var(--blue); transform:translateY(-2px); }
 
   /* PROJECTS */
   .project-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
   @media (max-width:780px){ .project-grid{ grid-template-columns:1fr; } }
-  .project-card{ position:relative; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:28px 26px 24px; transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease; text-align:left; width:100%; }
-  .project-card:hover{ border-color:var(--blue); transform:translateY(-6px); box-shadow:0 20px 40px -20px rgba(79,140,255,0.35); }
+  .project-card{ border-radius:var(--radius); padding:28px 26px 24px; transition:transform .15s ease-out, border-color .3s ease, box-shadow .3s ease; text-align:left; width:100%; transform-style:preserve-3d; will-change:transform; }
+  .project-card:hover{ border-color:rgba(79,140,255,0.5); box-shadow:inset 0 1px 1px rgba(255,255,255,0.22), inset 0 -14px 26px rgba(0,0,0,0.28), 0 20px 40px -20px rgba(79,140,255,0.4); }
   .project-id{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-dim); letter-spacing:0.08em; margin-bottom:10px; display:flex; justify-content:space-between; }
   .project-card h3{ font-size:18.5px; font-weight:700; margin-bottom:10px; }
   .project-card p{ font-size:14px; color:var(--text-dim); margin-bottom:18px; }
@@ -195,32 +240,71 @@
   .cert-thumb .img-placeholder{ min-height:54px; font-size:8px; padding:4px; gap:2px; }
   .cert-label{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--blue); }
 
-  /* CERTS / ACHIEVEMENTS accordion */
+  /* CERTS / ACHIEVEMENTS — 3D flip cards with liquid-glass back */
   .badge-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
   @media (max-width:700px){ .badge-grid{ grid-template-columns:1fr; } }
-  .badge{ border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); overflow:hidden; transition:transform .25s ease, border-color .25s ease; }
-  .badge:hover{ transform:translateY(-3px); border-color:var(--amber); }
-  .badge-head{ width:100%; text-align:left; padding:18px 20px; display:flex; flex-direction:column; }
-  .badge-top{ display:flex; justify-content:space-between; gap:10px; margin-bottom:6px; align-items:center; }
+  .badge-flip{ position:relative; height:252px; perspective:1400px; cursor:pointer; }
+  .badge-flip:focus-visible{ outline:2px solid var(--blue); outline-offset:4px; border-radius:14px; }
+  .badge-flip-inner{
+    position:relative; width:100%; height:100%; transform-style:preserve-3d;
+    transition:transform .8s cubic-bezier(.22,.9,.25,1), box-shadow .3s ease;
+  }
+  .badge-flip.flipped .badge-flip-inner{ transform:rotateY(180deg); }
+  .badge-face{
+    position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; overflow:hidden;
+  }
+  .badge-front{ transition:border-color .3s ease, transform .3s ease; }
+  .badge-flip:hover .badge-front{ border-color:rgba(255,180,84,0.55); transform:translateZ(6px); }
+  .badge-top{ display:flex; justify-content:space-between; gap:10px; margin-bottom:6px; align-items:flex-start; }
   .badge-title{ font-size:14.5px; font-weight:700; }
   .badge-date{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--blue); white-space:nowrap; }
   .badge-org{ font-size:13px; color:var(--text-dim); margin-bottom:6px; }
   .badge-desc{ font-size:13px; color:var(--text-dim); }
-  .badge-chevron{ font-size:12px; color:var(--amber); transition:transform .3s ease; margin-left:8px; }
-  .badge.open .badge-chevron{ transform:rotate(180deg); }
-  .badge-more{ max-height:0; overflow:hidden; transition:max-height .4s ease, padding .4s ease; padding:0 20px; }
-  .badge.open .badge-more{ max-height:200px; padding:0 20px 20px; }
-  .badge-more p{ font-size:13px; color:var(--text-dim); border-top:1px solid var(--line); padding-top:12px; }
+  .flip-hint{ margin-top:auto; font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--amber); display:flex; align-items:center; gap:6px; }
+  .flip-hint .ic{ display:inline-block; transition:transform .4s ease; }
+  .badge-flip:hover .flip-hint .ic{ transform:rotate(180deg); }
+  .badge-back{
+    transform:rotateY(180deg);
+    background:linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+    backdrop-filter:blur(22px) saturate(180%);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.22);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.3), inset 0 -14px 26px rgba(0,0,0,0.3), 0 16px 34px rgba(0,0,0,0.4);
+  }
+  .badge-back::before{
+    content:""; position:absolute; top:-45%; left:-25%; width:75%; height:75%;
+    background:radial-gradient(circle, rgba(255,255,255,0.38), transparent 70%);
+    filter:blur(20px); opacity:0.55; pointer-events:none;
+  }
+  .badge-back::after{
+    content:""; position:absolute; bottom:-35%; right:-22%; width:60%; height:60%;
+    background:radial-gradient(circle, rgba(79,140,255,0.32), transparent 70%);
+    filter:blur(22px); opacity:0.5; pointer-events:none;
+  }
+  .badge-cert-img{ width:100%; height:92px; object-fit:cover; border-radius:7px; position:relative; z-index:1; }
+  .cert-glass-frame{ margin-bottom:10px; padding:4px; }
+  .cert-glass-frame img{ height:84px; border-radius:6px; }
+  .cert-glass-frame .zoom-hint{ width:20px; height:20px; font-size:10px; bottom:4px; right:4px; }
+  .badge-back .img-placeholder{ min-height:92px; font-size:9px; position:relative; z-index:1; background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.25); margin-bottom:10px; }
+  .badge-back p{ font-size:12.5px; color:var(--text); line-height:1.5; position:relative; z-index:1; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,0.3) transparent; }
+  .badge-back p::-webkit-scrollbar{ width:4px; }
+  .badge-back p::-webkit-scrollbar-track{ background:transparent; }
+  .badge-back p::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.3); border-radius:4px; }
+  .badge-back p::-webkit-scrollbar-thumb:hover{ background:rgba(255,255,255,0.45); }
+  .badge-back .flip-hint{ color:var(--blue); position:relative; z-index:1; }
 
   /* CONTACT */
   footer{ border-top:1px solid var(--line); padding:80px 0 44px; }
   .contact-list{ display:flex; flex-direction:column; gap:14px; margin-bottom:40px; max-width:640px; }
   .contact-row{
-    display:flex; align-items:center; gap:16px; background:var(--panel);
-    border:1px solid var(--line); border-radius:14px; padding:18px 20px;
-    transition:all .25s ease;
+    display:flex; align-items:center; gap:16px;
+    border-radius:14px; padding:18px 20px;
+    transition:border-color .25s ease, transform .15s ease-out;
+    transform-style:preserve-3d; will-change:transform;
   }
-  .contact-row:hover{ border-color:var(--blue); background:var(--bg-alt); transform:translateY(-3px); }
+  .contact-row:hover{ border-color:rgba(79,140,255,0.5); }
+  .contact-row .contact-icon, .contact-row .contact-body, .contact-row .contact-go, .contact-row .avail-dot{ position:relative; z-index:1; }
   .contact-icon{
     width:46px; height:46px; min-width:46px; border-radius:12px;
     display:flex; align-items:center; justify-content:center; font-size:19px;
@@ -240,22 +324,55 @@
   .reveal.in{ opacity:1; transform:translateY(0); }
 
   /* MODAL */
-  .modal-overlay{ position:fixed; inset:0; background:rgba(6,8,11,0.75); backdrop-filter:blur(4px); z-index:200; display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .25s ease; }
+  .modal-overlay{ position:fixed; inset:0; background:rgba(6,8,11,0.75); backdrop-filter:blur(4px); z-index:200; display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .25s ease; perspective:1200px; }
   .modal-overlay.open{ opacity:1; pointer-events:all; }
-  .modal-box{ background:var(--panel); border:1px solid var(--line-strong); border-radius:10px; max-width:640px; width:100%; max-height:85vh; overflow-y:auto; padding:32px; transform:scale(0.94) translateY(12px); transition:transform .3s cubic-bezier(.2,.7,.2,1); }
-  .modal-overlay.open .modal-box{ transform:scale(1) translateY(0); }
+  .modal-box{ background:var(--panel); border:1px solid var(--line-strong); border-radius:10px; max-width:640px; width:100%; max-height:85vh; overflow-y:auto; padding:32px; transform:perspective(1200px) rotateX(10deg) scale(0.92) translateY(18px); transform-origin:top center; transition:transform .4s cubic-bezier(.2,.8,.2,1); }
+  .modal-overlay.open .modal-box{ transform:perspective(1200px) rotateX(0deg) scale(1) translateY(0); }
   .modal-close{ float:right; font-size:20px; color:var(--text-dim); line-height:1; padding:4px 8px; border-radius:4px; }
   .modal-close:hover{ color:var(--text); background:var(--bg-alt); }
   .modal-id{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-dim); letter-spacing:0.08em; margin-bottom:8px; }
   .modal-box h3{ font-size:22px; font-weight:700; margin-bottom:14px; clear:both; }
   .modal-images{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; }
-  .modal-images img{ width:100%; height:150px; object-fit:cover; border-radius:5px; border:1px solid var(--line); }
-  .modal-images .img-placeholder{ height:150px; }
+  .glass-frame{
+    position:relative; padding:6px; border-radius:11px; overflow:hidden; cursor:zoom-in;
+    background:linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+    backdrop-filter:blur(10px) saturate(180%); -webkit-backdrop-filter:blur(10px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.22);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.3), inset 0 -8px 14px rgba(0,0,0,0.25);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .glass-frame:hover{ transform:translateY(-3px); box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 -8px 14px rgba(0,0,0,0.25), 0 10px 22px -8px rgba(79,140,255,0.4); }
+  .glass-frame::before{
+    content:""; position:absolute; top:-50%; left:-20%; width:70%; height:70%;
+    background:radial-gradient(circle, rgba(255,255,255,0.3), transparent 70%);
+    filter:blur(14px); opacity:0.5; pointer-events:none;
+  }
+  .glass-frame img{ display:block; width:100%; height:150px; object-fit:cover; border-radius:7px; position:relative; z-index:1; }
+  .glass-frame .img-placeholder{ height:150px; position:relative; z-index:1; margin-bottom:0; }
+  .zoom-hint{
+    position:absolute; bottom:6px; right:6px; z-index:2; width:26px; height:26px; border-radius:50%;
+    background:rgba(10,13,18,0.55); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.3);
+    display:flex; align-items:center; justify-content:center; font-size:12px; color:#fff; pointer-events:none;
+  }
   .modal-box p{ font-size:14.5px; color:var(--text-dim); margin-bottom:16px; }
-  .lightbox-overlay{ position:fixed; inset:0; background:rgba(6,8,11,0.9); z-index:250; display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .25s ease; }
+  .lightbox-overlay{ position:fixed; inset:0; background:rgba(6,8,11,0.78); backdrop-filter:blur(6px); z-index:250; display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .3s ease; }
   .lightbox-overlay.open{ opacity:1; pointer-events:all; }
-  .lightbox-overlay img{ max-width:90vw; max-height:85vh; border-radius:6px; }
-  .lightbox-overlay .modal-close{ position:fixed; top:20px; right:28px; font-size:28px; }
+  .lightbox-panel{
+    position:relative; padding:14px; border-radius:20px; max-width:92vw; max-height:88vh;
+    background:linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
+    backdrop-filter:blur(26px) saturate(190%); -webkit-backdrop-filter:blur(26px) saturate(190%);
+    border:1px solid rgba(255,255,255,0.28);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), inset 0 -16px 28px rgba(0,0,0,0.3), 0 20px 50px rgba(0,0,0,0.5);
+    transform:scale(0.94); transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .lightbox-overlay.open .lightbox-panel{ transform:scale(1); }
+  .lightbox-panel::before{
+    content:""; position:absolute; top:-40%; left:-20%; width:65%; height:65%;
+    background:radial-gradient(circle, rgba(255,255,255,0.3), transparent 70%);
+    filter:blur(20px); opacity:0.5; pointer-events:none; border-radius:20px;
+  }
+  .lightbox-overlay img{ position:relative; z-index:1; display:block; max-width:88vw; max-height:80vh; width:auto; height:auto; object-fit:contain; border-radius:12px; }
+  .lightbox-overlay .modal-close{ position:fixed; top:20px; right:28px; font-size:28px; z-index:2; }
 
   @media (prefers-reduced-motion: reduce){
     *{ animation:none !important; transition:none !important; }
@@ -317,7 +434,7 @@
     <h2 class="section-title reveal">Results-driven, hands-on, hardware-first.</h2>
     <div class="about-text reveal">
       <p>I'm an Electronics and Communication Engineering student with a strong foundation in Embedded Systems, IoT, Software Development, Computer Vision, and 3D CAD Design. I enjoy building intelligent solutions by integrating hardware and software to solve real-world challenges.</p>
-      <p>I work across the full stack of a hardware idea — from circuit design and sensor integration to firmware and the logic that turns raw signals into decisions. My technical expertise includes Arduino, ESP32, C, C++, Python, OpenCV, sensor integration, embedded firmware development, hardware-software integration, and rapid prototyping. Through academic projects and four internships in Embedded Systems, IoT, VLSI Design, and Web Development, I have gained hands-on experience in developing reliable and innovative engineering solutions.</p>
+      <p>I work across the full stack of a hardware idea — from circuit design and sensor integration to firmware and the logic that turns raw signals into decisions. My technical expertise includes Arduino, ESP32, C, C++, Python, OpenCV, sensor integration, embedded firmware development, hardware-software integration, and rapid prototyping. Through academic projects and five professional internships across Robotics, Embedded Systems, IoT, VLSI Design, Computer Vision, and Web Development, I have gained hands-on experience in developing reliable and innovative engineering solutions.</p>
       <p>I am passionate about designing smart embedded products and continuously expanding my knowledge in Software Development, Computer Vision, Robotics, IoT, Semiconductor, and VLSI technologies. I am eager to contribute my technical skills, creativity, and problem-solving abilities to impactful engineering projects.</p>
     </div>
   </section>
@@ -327,15 +444,15 @@
     <div class="eyebrow">02 / Qualification</div>
     <h2 class="section-title reveal">Academic background.</h2>
     <div class="qual-grid reveal">
-      <div class="qual-card">
+      <div class="qual-card glass-panel">
         <div class="qual-top">
           <span class="qual-degree">B.E. — Electronics &amp; Communication Engineering</span>
           <span class="qual-year">2023 – 2027</span>
         </div>
         <div class="qual-inst">Gnanamani College of Technology</div>
-        <span class="qual-score">CGPA · 8.0 / 10</span>
+        <span class="qual-score">CGPA · 8.2 / 10</span>
       </div>
-      <div class="qual-card">
+      <div class="qual-card glass-panel">
         <div class="qual-top">
           <span class="qual-degree">Higher Secondary — Maths &amp; Computer Science</span>
           <span class="qual-year">2022 – 2023</span>
@@ -373,6 +490,8 @@
         <span class="logo-chip"><span class="mono-badge">Cd</span>AutoCAD</span>
         <span class="logo-chip"><span class="mono-badge">Bl</span>Blynk</span>
         <span class="logo-chip"><span class="mono-badge">Ht</span>HTML</span>
+        <span class="logo-chip"><span class="mono-badge">Ct</span>Constructa</span>
+        <span class="logo-chip"><span class="mono-badge">Ml</span>MATLAB</span>
         <span class="logo-chip"><span class="mono-badge">C+</span>C / C++</span>
         <span class="logo-chip"><span class="mono-badge">Mp</span>MediaPipe</span>
         <span class="logo-chip"><span class="mono-badge">Pr</span>Proteus</span>
@@ -380,6 +499,8 @@
         <span class="logo-chip"><span class="mono-badge">Cd</span>AutoCAD</span>
         <span class="logo-chip"><span class="mono-badge">Bl</span>Blynk</span>
         <span class="logo-chip"><span class="mono-badge">Ht</span>HTML</span>
+        <span class="logo-chip"><span class="mono-badge">Ct</span>Constructa</span>
+        <span class="logo-chip"><span class="mono-badge">Ml</span>MATLAB</span>
       </div>
       <div class="marquee-row dir-l speed-3">
         <span class="logo-chip"><span class="mono-badge">Np</span>NumPy</span>
@@ -405,6 +526,7 @@
         <span class="logo-chip"><span class="mono-badge">Cv</span>Computer Vision</span>
         <span class="logo-chip"><span class="mono-badge">Ai</span>AI</span>
         <span class="logo-chip"><span class="mono-badge">3d</span>3D CAD</span>
+        <span class="logo-chip"><span class="mono-badge">Rb</span>Robotics</span>
         <span class="logo-chip"><span class="mono-badge">Io</span>IoT</span>
         <span class="logo-chip"><span class="mono-badge">Es</span>Embedded Systems</span>
         <span class="logo-chip"><span class="mono-badge">Vl</span>VLSI Design</span>
@@ -412,27 +534,28 @@
         <span class="logo-chip"><span class="mono-badge">Cv</span>Computer Vision</span>
         <span class="logo-chip"><span class="mono-badge">Ai</span>AI</span>
         <span class="logo-chip"><span class="mono-badge">3d</span>3D CAD</span>
+        <span class="logo-chip"><span class="mono-badge">Rb</span>Robotics</span>
       </div>
     </div>
     <div class="skills-inner">
     <div class="eyebrow">03 / Skills</div>
     <h2 class="section-title reveal">Tools of the trade.</h2>
     <div class="skill-groups reveal">
-      <div class="skill-group">
+      <div class="skill-group glass-panel">
         <h3>Core Domains</h3>
-        <div class="pin-list"><span class="pin">Internet of Things</span><span class="pin">Embedded Systems</span><span class="pin">PCB Design</span><span class="pin">VLSI Design</span><span class="pin">3D CAD Design</span><span class="pin">Computer Vision</span><span class="pin">Artificial Intelligence</span><span class="pin">Image Processing</span></div>
+        <div class="pin-list"><span class="pin">Internet of Things</span><span class="pin">Embedded Systems</span><span class="pin">PCB Design</span><span class="pin">VLSI Design</span><span class="pin">3D CAD Design</span><span class="pin">Computer Vision</span><span class="pin">Artificial Intelligence</span><span class="pin">Image Processing</span><span class="pin">Robotics</span></div>
       </div>
-      <div class="skill-group">
+      <div class="skill-group glass-panel">
         <h3>Languages</h3>
         <div class="pin-list"><span class="pin">C</span><span class="pin">C++</span><span class="pin">Python</span><span class="pin">HTML</span></div>
       </div>
-      <div class="skill-group">
+      <div class="skill-group glass-panel">
         <h3>Hardware</h3>
         <div class="pin-list"><span class="pin">Arduino</span><span class="pin">ESP32</span><span class="pin">Sensors</span><span class="pin">I2C</span><span class="pin">Relay modules</span><span class="pin">Webcam</span></div>
       </div>
-      <div class="skill-group">
+      <div class="skill-group glass-panel">
         <h3>Tools</h3>
-        <div class="pin-list"><span class="pin">OpenCV</span><span class="pin">NumPy</span><span class="pin">MediaPipe</span><span class="pin">PyAutoGUI</span><span class="pin">Pycaw</span><span class="pin">ThinkSpeak</span><span class="pin">Blynk</span><span class="pin">Arduino IDE</span><span class="pin">Proteus</span><span class="pin">VS Code</span><span class="pin">GitHub</span><span class="pin">Adobe Photoshop</span><span class="pin">AutoCAD</span></div>
+        <div class="pin-list"><span class="pin">OpenCV</span><span class="pin">NumPy</span><span class="pin">MediaPipe</span><span class="pin">PyAutoGUI</span><span class="pin">Pycaw</span><span class="pin">ThinkSpeak</span><span class="pin">Blynk</span><span class="pin">Arduino IDE</span><span class="pin">Proteus</span><span class="pin">VS Code</span><span class="pin">GitHub</span><span class="pin">Adobe Photoshop</span><span class="pin">AutoCAD</span><span class="pin">Constructa</span><span class="pin">MATLAB (Basics)</span></div>
       </div>
     </div>
     </div>
@@ -444,7 +567,7 @@
     <h2 class="section-title reveal">Selected builds. <span style="font-size:13px;color:var(--text-dim);font-weight:400;display:block;margin-top:8px;">Click any card to view details &amp; photos.</span></h2>
     <div class="project-grid">
 
-      <button class="project-card reveal" onclick="openProjectModal('smart-home')">
+      <button class="project-card glass-panel reveal" onclick="openProjectModal('smart-home')">
         <div class="project-id"><span>MODULE // SMART-HOME</span></div>
         <h3>Smart Home Automation System (IoT)</h3>
         <p>IoT-based smart home system using ESP32 and sensors for remote monitoring and control of home appliances.</p>
@@ -452,7 +575,7 @@
         <div class="view-more">View details <span>→</span></div>
       </button>
 
-      <button class="project-card reveal" onclick="openProjectModal('health-mon')">
+      <button class="project-card glass-panel reveal" onclick="openProjectModal('health-mon')">
         <div class="project-id"><span>MODULE // HEALTH-MON</span></div>
         <h3>AI &amp; IoT Based Healthcare Monitoring System</h3>
         <p>IoT-enabled healthcare monitoring integrating sensors with AI-based data analysis for real-time vital alerts.</p>
@@ -460,7 +583,7 @@
         <div class="view-more">View details <span>→</span></div>
       </button>
 
-      <button class="project-card reveal" onclick="openProjectModal('dist-sense')">
+      <button class="project-card glass-panel reveal" onclick="openProjectModal('dist-sense')">
         <div class="project-id"><span>MODULE // DIST-SENSE</span></div>
         <h3>Distance Measurement Using Ultrasonic Sensor</h3>
         <p>Real-time distance measurement with ±1 cm accuracy over 2–400 cm, displayed live on a 16x2 LCD.</p>
@@ -468,7 +591,7 @@
         <div class="view-more">View details <span>→</span></div>
       </button>
 
-      <button class="project-card reveal" onclick="openProjectModal('soil-ai')">
+      <button class="project-card glass-panel reveal" onclick="openProjectModal('soil-ai')">
         <div class="project-id"><span>MODULE // SOIL-AI</span></div>
         <h3>AI-Based Soil Data Communication &amp; Disaster Management</h3>
         <p>IoT-based soil monitoring with rule-based AI to flag flood and landslide risk for agriculture &amp; disaster prevention.</p>
@@ -476,11 +599,19 @@
         <div class="view-more">View details <span>→</span></div>
       </button>
 
-      <button class="project-card reveal" onclick="openProjectModal('virtual-control-ai')">
+      <button class="project-card glass-panel reveal" onclick="openProjectModal('virtual-control-ai')">
         <div class="project-id"><span>MODULE // VIRTUAL-CONTROL-AI</span></div>
         <h3>AI Virtual Controller Using Computer Vision</h3>
         <p>AI Virtual Touchless Computer Controller: Developed a real-time computer vision system using Python, OpenCV, and MediaPipe to control the mouse cursor and system functions through hand gestures.</p>
         <div class="stack-row"><span class="stack-tag">Python</span><span class="stack-tag">OpenCV</span><span class="stack-tag">MediaPipe</span></div>
+        <div class="view-more">View details <span>→</span></div>
+      </button>
+
+      <button class="project-card glass-panel reveal" onclick="openProjectModal('smps-power-supply')">
+        <div class="project-id"><span>MODULE // SMPS-POWER</span></div>
+        <h3>PC SMPS-Based Adjustable DC Power Supply</h3>
+        <p>Built an adjustable DC power supply from a PC SMPS unit using a buck converter, with live voltage and current monitoring on a built-in meter display.</p>
+        <div class="stack-row"><span class="stack-tag">Buck Converter</span><span class="stack-tag">XL4015</span><span class="stack-tag">Voltmeter/Ammeter</span></div>
         <div class="view-more">View details <span>→</span></div>
       </button>
 
@@ -494,6 +625,24 @@
     <div class="timeline" id="timeline">
       <div class="timeline-track"></div>
       <div class="timeline-fill" id="timelineFill"></div>
+
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-head">
+          <div><div class="t-role">Robotics Intern</div><div class="t-org">AtumX Innovations Pvt. Ltd — Chennai</div></div>
+          <div class="t-date">Jul 2026 – Present</div>
+        </div>
+        <ul>
+          <li>Designing and testing 3D robot models as part of real-time development work.</li>
+          <li>Promoted to paid intern based on performance.</li>
+        </ul>
+      <div class="cert-row">
+          <div class="cert-thumb" onclick="openLightbox('images/projects/certificates/atumx.jpg')">
+            <img src="images/projects/certificates/atumx.jpg" alt="ATUMX certificate" onerror="imgFallback(this,'images/projects/certificates/atumx.jpg')">
+          </div>
+          <span class="cert-label">View completion certificate</span>
+        </div>
+        </div>
 
       <div class="t-item">
         <span class="t-dot"></span>
@@ -608,61 +757,135 @@
   <!-- CERTIFICATIONS & ACHIEVEMENTS -->
   <section id="certs">
     <div class="eyebrow">06 / Certifications &amp; Achievements</div>
-    <h2 class="section-title reveal">Learning, on record. <span style="font-size:13px;color:var(--text-dim);font-weight:400;display:block;margin-top:8px;">Click a card to expand.</span></h2>
+    <h2 class="section-title reveal">Learning, on record. <span style="font-size:13px;color:var(--text-dim);font-weight:400;display:block;margin-top:8px;">Click a card to flip and see the certificate.</span></h2>
     <div class="badge-grid reveal" id="badgeGrid">
 
-      <div class="badge">
-        <button class="badge-head" onclick="toggleBadge(this)">
-          <div class="badge-top"><span class="badge-title">PCB Design Workshop</span><span class="badge-date">Sep 2024 <span class="badge-chevron">▾</span></span></div>
-          <div class="badge-org">IndiGuard Systems Pvt. Ltd. — Gnanamani College of Technology</div>
-          <div class="badge-desc">Hands-on training in PCB design fundamentals.</div>
-        </button>
-        <div class="badge-more"><p>Covered schematic capture, layout planning, and trace routing basics — practical groundwork that feeds directly into hardware prototyping for embedded and IoT builds.</p></div>
+      <div class="badge-flip" tabindex="0" onclick="toggleBadgeFlip(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBadgeFlip(this);}">
+        <div class="badge-flip-inner">
+          <div class="badge-face badge-front glass-panel">
+            <div class="badge-top"><span class="badge-title">PCB Design Workshop</span><span class="badge-date">Sep 2024</span></div>
+            <div class="badge-org">IndiGuard Systems Pvt. Ltd. — Gnanamani College of Technology</div>
+            <div class="badge-desc">Hands-on training in PCB design fundamentals.</div>
+            <span class="flip-hint"><span class="ic">⟳</span> View certificate</span>
+          </div>
+          <div class="badge-face badge-back liquid-glass">
+            <div class="glass-frame cert-glass-frame" onclick="event.stopPropagation(); openLightbox('images/projects/certificates/pcb-design-workshop.jpeg')"><img class="badge-cert-img" src="images/projects/certificates/pcb-design-workshop.jpeg" alt="PCB Design Workshop certificate" onerror="certImgFallback(this,'images/projects/certificates/pcb-design-workshop.jpeg')"></div>
+            <p>Covered schematic capture, layout planning, and trace routing basics — practical groundwork that feeds directly into hardware prototyping for embedded and IoT builds.</p>
+            <span class="flip-hint"><span class="ic">⟲</span> Back</span>
+          </div>
+        </div>
       </div>
 
-      <div class="badge">
-        <button class="badge-head" onclick="toggleBadge(this)">
-          <div class="badge-top"><span class="badge-title">PROCOMPANION Workshop</span><span class="badge-date">Sep 2024 <span class="badge-chevron">▾</span></span></div>
-          <div class="badge-org">NIT — sponsored by Qualcomm</div>
-          <div class="badge-desc">Exposure to advanced technical concepts and hands-on learning.</div>
-        </button>
-        <div class="badge-more"><p>A Qualcomm-backed technical program at NIT, giving direct exposure to industry-grade tools and problem-solving approaches beyond the standard college curriculum.</p></div>
+      <div class="badge-flip" tabindex="0" onclick="toggleBadgeFlip(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBadgeFlip(this);}">
+        <div class="badge-flip-inner">
+          <div class="badge-face badge-front glass-panel">
+            <div class="badge-top"><span class="badge-title">PROCOMPANION,VOAGER Workshop</span><span class="badge-date">Sep 2024</span></div>
+            <div class="badge-org">NIT — sponsored by Qualcomm</div>
+            <div class="badge-desc">Exposure to advanced technical concepts and hands-on learning.</div>
+            <span class="flip-hint"><span class="ic">⟳</span> View certificate</span>
+          </div>
+          <div class="badge-face badge-back liquid-glass">
+            <div class="glass-frame cert-glass-frame" onclick="event.stopPropagation(); openLightbox('images/projects/certificates/procompanion-workshop.jpeg')"><img class="badge-cert-img" src="images/projects/certificates/procompanion-workshop.jpeg" alt="PROCOMPANION Workshop certificate" onerror="certImgFallback(this,'images/projects/certificates/procompanion-workshop.jpeg')"></div>
+            <p>A Qualcomm-backed technical program at NIT, giving direct exposure to industry-grade tools and problem-solving approaches beyond the standard college curriculum.</p>
+            <span class="flip-hint"><span class="ic">⟲</span> Back</span>
+          </div>
+        </div>
       </div>
 
-      <div class="badge">
-        <button class="badge-head" onclick="toggleBadge(this)">
-          <div class="badge-top"><span class="badge-title">Generative AI for ECE — Symposium</span><span class="badge-date">Sep 2024 <span class="badge-chevron">▾</span></span></div>
-          <div class="badge-org">KSR Engineering College</div>
-          <div class="badge-desc">Insights into AI-driven innovations in the ECE domain.</div>
-        </button>
-        <div class="badge-more"><p>A National Level Symposium exploring how generative AI is reshaping electronics and communication engineering — from smart sensing to intelligent automation.</p></div>
+      <div class="badge-flip" tabindex="0" onclick="toggleBadgeFlip(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBadgeFlip(this);}">
+        <div class="badge-flip-inner">
+          <div class="badge-face badge-front glass-panel">
+            <div class="badge-top"><span class="badge-title">Generative AI for ECE — Symposium</span><span class="badge-date">Sep 2024</span></div>
+            <div class="badge-org">KSR Engineering College</div>
+            <div class="badge-desc">Insights into AI-driven innovations in the ECE domain.</div>
+            <span class="flip-hint"><span class="ic">⟳</span> View certificate</span>
+          </div>
+          <div class="badge-face badge-back liquid-glass">
+            <div class="glass-frame cert-glass-frame" onclick="event.stopPropagation(); openLightbox('images/projects/certificates/generative-ai-symposium.jpeg')"><img class="badge-cert-img" src="images/projects/certificates/generative-ai-symposium.jpeg" alt="Generative AI Symposium certificate" onerror="certImgFallback(this,'images/projects/certificates/generative-ai-symposium.jpeg')"></div>
+            <p>A National Level Symposium exploring how generative AI is reshaping electronics and communication engineering — from smart sensing to intelligent automation.</p>
+            <span class="flip-hint"><span class="ic">⟲</span> Back</span>
+          </div>
+        </div>
       </div>
 
-      <div class="badge">
-        <button class="badge-head" onclick="toggleBadge(this)">
-          <div class="badge-top"><span class="badge-title">i-SYM'26 — IEEE Project Expo</span><span class="badge-date">Mar 2026 <span class="badge-chevron">▾</span></span></div>
-          <div class="badge-org">Hindusthan College of Engineering and Technology</div>
-          <div class="badge-desc">Showcased a technical project; sharpened presentation skills.</div>
-        </button>
-        <div class="badge-more"><p>Presented a working technical project to an IEEE audience of peers and faculty, gaining direct feedback and practice explaining hardware concepts clearly under questioning.</p></div>
+      <div class="badge-flip" tabindex="0" onclick="toggleBadgeFlip(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBadgeFlip(this);}">
+        <div class="badge-flip-inner">
+          <div class="badge-face badge-front glass-panel">
+            <div class="badge-top"><span class="badge-title">i-SYM'26 — IEEE Project Expo</span><span class="badge-date">Mar 2026</span></div>
+            <div class="badge-org">Hindusthan College of Engineering and Technology</div>
+            <div class="badge-desc">Showcased a technical project; sharpened presentation skills.</div>
+            <span class="flip-hint"><span class="ic">⟳</span> View certificate</span>
+          </div>
+          <div class="badge-face badge-back liquid-glass">
+            <div class="glass-frame cert-glass-frame" onclick="event.stopPropagation(); openLightbox('images/projects/certificates/isym26-expo.jpeg')"><img class="badge-cert-img" src="images/projects/certificates/isym26-expo.jpeg" alt="i-SYM'26 IEEE Project Expo certificate" onerror="certImgFallback(this,'images/projects/certificates/isym26-expo.jpeg')"></div>
+            <p>Presented a working technical project to an IEEE audience of peers and faculty, gaining direct feedback and practice explaining hardware concepts clearly under questioning.</p>
+            <span class="flip-hint"><span class="ic">⟲</span> Back</span>
+          </div>
+        </div>
       </div>
 
-      <div class="badge">
-        <button class="badge-head" onclick="toggleBadge(this)">
-          <div class="badge-top"><span class="badge-title">Paper Presentation — 2nd Prize</span><span class="badge-date">Jan 2025 <span class="badge-chevron">▾</span></span></div>
-          <div class="badge-org">AVS Engineering College — Haptic Technology</div>
-          <div class="badge-desc">Demonstrated strong research and technical communication skills.</div>
-        </button>
-        <div class="badge-more"><p>Researched and presented a paper on Haptic Technology at a Technical Symposium, placing 2nd among competing teams for depth of research and clarity of delivery.</p></div>
+      <div class="badge-flip" tabindex="0" onclick="toggleBadgeFlip(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBadgeFlip(this);}">
+        <div class="badge-flip-inner">
+          <div class="badge-face badge-front glass-panel">
+            <div class="badge-top"><span class="badge-title">Paper Presentation — 2nd Prize</span><span class="badge-date">Jan 2025</span></div>
+            <div class="badge-org">AVS Engineering College — Haptic Technology</div>
+            <div class="badge-desc">Demonstrated strong research and technical communication skills.</div>
+            <span class="flip-hint"><span class="ic">⟳</span> View certificate</span>
+          </div>
+          <div class="badge-face badge-back liquid-glass">
+            <div class="glass-frame cert-glass-frame" onclick="event.stopPropagation(); openLightbox('images/projects/certificates/paper-presentation.jpeg')"><img class="badge-cert-img" src="images/projects/certificates/paper-presentation.jpeg" alt="Paper Presentation certificate" onerror="certImgFallback(this,'images/projects/certificates/paper-presentation.jpeg')"></div>
+            <p>Researched and presented a paper on Haptic Technology at a Technical Symposium, placing 2nd among competing teams for depth of research and clarity of delivery.</p>
+            <span class="flip-hint"><span class="ic">⟲</span> Back</span>
+          </div>
+        </div>
       </div>
 
-      <div class="badge">
-        <button class="badge-head" onclick="toggleBadge(this)">
-          <div class="badge-top"><span class="badge-title">Smart India Hackathon</span><span class="badge-date">Sep 2025 <span class="badge-chevron">▾</span></span></div>
-          <div class="badge-org">Government of India — National Hackathon</div>
-          <div class="badge-desc">Collaborated on an IoT-based solution to a real-world problem.</div>
-        </button>
-        <div class="badge-more"><p>Worked in a team under time pressure to design an IoT-based solution for a government-posed problem statement, covering ideation through to a working prototype pitch.</p></div>
+      <div class="badge-flip" tabindex="0" onclick="toggleBadgeFlip(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBadgeFlip(this);}">
+        <div class="badge-flip-inner">
+          <div class="badge-face badge-front glass-panel">
+            <div class="badge-top"><span class="badge-title">Electronics Manufacturing — PCB Design (KiCad)</span><span class="badge-date">Sep 2026</span></div>
+            <div class="badge-org">SASTRA Deemed University</div>
+            <div class="badge-desc">5-day hands-on course on PCB design using KiCad.</div>
+            <span class="flip-hint"><span class="ic">⟳</span> View certificate</span>
+          </div>
+          <div class="badge-face badge-back liquid-glass">
+            <div class="glass-frame cert-glass-frame" onclick="event.stopPropagation(); openLightbox('images/projects/certificates/electronics-manufacturing.jpeg')"><img class="badge-cert-img" src="images/projects/certificates/electronics-manufacturing.jpeg" alt="Electronics Manufacturing certificate" onerror="certImgFallback(this,'images/projects/certificates/electronics-manufacturing.jpeg')"></div>
+            <p>Intensive 5-day training covering schematic design and PCB layout in KiCad, strengthening the manufacturing-ready side of hardware design beyond prototyping.</p>
+            <span class="flip-hint"><span class="ic">⟲</span> Back</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="badge-flip" tabindex="0" onclick="toggleBadgeFlip(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBadgeFlip(this);}">
+        <div class="badge-flip-inner">
+          <div class="badge-face badge-front glass-panel">
+            <div class="badge-top"><span class="badge-title">NPTEL — Understanding Incubation &amp; Entrepreneurship <span class="stack-tag" style="margin-left:4px;">SILVER</span></span><span class="badge-date">Jul – Oct 2026</span></div>
+            <div class="badge-org">IIT Bombay — 12-week course</div>
+            <div class="badge-desc">Completed with a Silver rating, scoring 78%.</div>
+            <span class="flip-hint"><span class="ic">⟳</span> View certificate</span>
+          </div>
+          <div class="badge-face badge-back liquid-glass">
+            <div class="glass-frame cert-glass-frame" onclick="event.stopPropagation(); openLightbox('images/projects/certificates/nptel-incubation.jpg')"><img class="badge-cert-img" src="images/projects/certificates/nptel-incubation.jpg" alt="NPTEL certificate" onerror="certImgFallback(this,'images/projects/certificates/nptel-incubation.jpg')"></div>
+            <p>A 12-week NPTEL certification from IIT Bombay on building and scaling an entrepreneurial idea from incubation — useful context for turning engineering projects into real products.</p>
+            <span class="flip-hint"><span class="ic">⟲</span> Back</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="badge-flip" tabindex="0" onclick="toggleBadgeFlip(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBadgeFlip(this);}">
+        <div class="badge-flip-inner">
+          <div class="badge-face badge-front glass-panel">
+            <div class="badge-top"><span class="badge-title">MathWorks — Computer Vision &amp; Image Processing Onramp</span><span class="badge-date">Oct 2026</span></div>
+            <div class="badge-org">MathWorks (MATLAB)</div>
+            <div class="badge-desc">Completed both the Computer Vision Onramp and Image Processing Onramp.</div>
+            <span class="flip-hint"><span class="ic">⟳</span> View certificate</span>
+          </div>
+          <div class="badge-face badge-back liquid-glass">
+            <div class="glass-frame cert-glass-frame" onclick="event.stopPropagation(); openLightbox('images/projects/certificates/mathworks-onramp.jpg')"><img class="badge-cert-img" src="images/projects/certificates/mathworks-onramp.jpg" alt="MathWorks Onramp certificate" onerror="certImgFallback(this,'images/projects/certificates/mathworks-onramp.jpg')"></div>
+            <p>Hands-on MATLAB-based training covering core computer vision and image processing techniques, complementing the Python/OpenCV work from the NSIC internship and the AI Virtual Controller project.</p>
+            <span class="flip-hint"><span class="ic">⟲</span> Back</span>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -675,32 +898,32 @@
     <div class="eyebrow">07 / Contact</div>
     <h2 class="section-title reveal">Let's connect.</h2>
     <div class="contact-list reveal">
-      <a class="contact-row" href="mailto:zabirzamilz@gmail.com">
+      <a class="contact-row glass-panel" href="mailto:zabirzamilz@gmail.com">
         <div class="contact-icon">✉</div>
         <div class="contact-body"><div class="contact-k">Email Me</div><div class="contact-v">zabirzamilz@gmail.com</div></div>
         <span class="contact-go">↗</span>
       </a>
-      <a class="contact-row" href="tel:+919715492474">
+      <a class="contact-row glass-panel" href="tel:+919715492474">
         <div class="contact-icon amber">☎</div>
         <div class="contact-body"><div class="contact-k">Phone / WhatsApp</div><div class="contact-v">+91 97154 92474</div></div>
         <span class="contact-go">↗</span>
       </a>
-      <a class="contact-row" href="https://www.linkedin.com/in/zabir-z-8311602a4?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">
+      <a class="contact-row glass-panel" href="https://linkedin.com/in/zabir-z" target="_blank" rel="noopener">
         <div class="contact-icon">in</div>
         <div class="contact-body"><div class="contact-k">LinkedIn</div><div class="contact-v">linkedin.com/in/zabir-z</div></div>
         <span class="contact-go">↗</span>
       </a>
-      <a class="contact-row" href="https://github.com/ZabirZ" target="_blank" rel="noopener">
+      <a class="contact-row glass-panel" href="https://github.com/ZabirZ" target="_blank" rel="noopener">
         <div class="contact-icon">⌥</div>
         <div class="contact-body"><div class="contact-k">GitHub</div><div class="contact-v">github.com/ZabirZ</div></div>
         <span class="contact-go">↗</span>
       </a>
-      <a class="contact-row" href="https://www.google.com/maps/search/?api=1&query=Karur%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener">
+      <a class="contact-row glass-panel" href="https://www.google.com/maps/search/?api=1&query=Karur%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener">
         <div class="contact-icon green">📍</div>
         <div class="contact-body"><div class="contact-k">Location</div><div class="contact-v">Karur, Tamil Nadu, India</div></div>
         <span class="contact-go">↗</span>
       </a>
-      <div class="contact-row">
+      <div class="contact-row glass-panel">
         <div class="contact-icon green">⚡</div>
         <div class="contact-body"><div class="contact-k">Current Availability</div><div class="contact-v">Open for Internships &amp; Roles</div></div>
         <span class="avail-dot"></span>
@@ -725,17 +948,24 @@
 <!-- LIGHTBOX -->
 <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
   <button class="modal-close" onclick="closeLightbox()">×</button>
-  <img id="lightboxImg" src="" alt="Certificate">
+  <div class="lightbox-panel" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" alt="Certificate">
+  </div>
 </div>
 
 <script>
-  // scroll progress bar
+  // scroll progress bar (rAF-throttled for smoothness)
   const scrollbar = document.getElementById('scrollbar');
-  window.addEventListener('scroll', () => {
+  let sbTicking = false;
+  function updateScrollbar(){
     const h = document.documentElement;
     const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
     scrollbar.style.width = pct + '%';
-  });
+    sbTicking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if(!sbTicking){ requestAnimationFrame(updateScrollbar); sbTicking = true; }
+  }, { passive: true });
 
   // mobile nav
   const navToggle = document.getElementById('navToggle');
@@ -797,7 +1027,7 @@
       requestAnimationFrame(() => { updateTimelineProgress(); tlTicking = false; });
       tlTicking = true;
     }
-  });
+  }, { passive: true });
   window.addEventListener('resize', updateTimelineProgress);
   updateTimelineProgress();
 
@@ -809,11 +1039,43 @@
     img.replaceWith(div);
   }
 
-  // achievement accordion
-  function toggleBadge(btn){
-    const badge = btn.closest('.badge');
-    document.querySelectorAll('.badge.open').forEach(b => { if(b !== badge) b.classList.remove('open'); });
-    badge.classList.toggle('open');
+  // small fallback for certificate images on the back of flip cards
+  function certImgFallback(img, label){
+    const div = document.createElement('div');
+    div.className = 'img-placeholder';
+    div.innerHTML = '📷<br><span>' + label + '</span>';
+    img.replaceWith(div);
+  }
+
+  // achievement 3D flip cards
+  function toggleBadgeFlip(card){
+    document.querySelectorAll('.badge-flip.flipped').forEach(b => { if(b !== card) b.classList.remove('flipped'); });
+    card.classList.toggle('flipped');
+  }
+
+  // 3D tilt-on-hover for cards (project cards, qualification cards, skill groups, contact rows)
+  function attachTilt(el, maxDeg, lift){
+    let frame = null;
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rotateY = (px - 0.5) * maxDeg * 2;
+      const rotateX = (0.5 - py) * maxDeg * 2;
+      if(frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        el.style.transform = 'perspective(900px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateY(' + lift + 'px) scale(1.015)';
+      });
+    });
+    el.addEventListener('mouseleave', () => {
+      if(frame) cancelAnimationFrame(frame);
+      el.style.transform = '';
+    });
+  }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.project-card').forEach(el => attachTilt(el, 7, -6));
+    document.querySelectorAll('.qual-card, .skill-group').forEach(el => attachTilt(el, 5, -3));
+    document.querySelectorAll('.contact-row').forEach(el => attachTilt(el, 4, -3));
   }
 
   // project modal data
@@ -852,6 +1114,13 @@
       stack: ['Python', 'OpenCV', 'MediaPipe', 'PyAutoGUI', 'Pycaw', 'NumPy', 'screen-brightness-control', 'Computer Vision', 'Gesture Recognition'],
       desc: 'AI Virtual Touchless Computer Controller: Developed a real-time computer vision system using Python, OpenCV, and MediaPipe to control the mouse cursor and system functions through hand gestures, including cursor movement, left/right click, drag-and-drop, volume, brightness, and screenshot control.',
       images: ['images/projects/virtual-control-ai-1.png','images/projects/virtual-control-ai-2.png']
+    },
+    'smps-power-supply': {
+      id: 'MODULE // SMPS-POWER',
+      title: 'PC SMPS-Based Adjustable DC Power Supply',
+      stack: ['Buck Converter', 'XL4015', 'Voltmeter/Ammeter Display'],
+      desc: 'Repurposed a PC SMPS unit into an adjustable DC bench power supply using an XL4015 buck converter module, with a built-in digital display for real-time voltage and current monitoring — a compact, low-cost power source for hardware prototyping and testing.',
+      images: ['images/projects/smps-power-supply-1.jpg','images/projects/smps-power-supply-2.png']
     }
   };
 
@@ -863,7 +1132,7 @@
     document.getElementById('modalDesc').textContent = p.desc;
     document.getElementById('modalStack').innerHTML = p.stack.map(s => '<span class="stack-tag">'+s+'</span>').join('');
     document.getElementById('modalImages').innerHTML = p.images.map(src =>
-      '<img src="'+src+'" alt="'+p.title+'" onerror="imgFallback(this,\''+src+'\')">'
+      '<div class="glass-frame" onclick="openLightbox(\''+src+'\')"><img src="'+src+'" alt="'+p.title+'" onerror="imgFallback(this,\''+src+'\')"></div>'
     ).join('');
     projectModal.classList.add('open');
     document.body.style.overflow = 'hidden';
